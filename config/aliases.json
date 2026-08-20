@@ -1,0 +1,135 @@
+{
+  "_comment": "Normalisation des entités avant ingestion Elasticsearch. Sans cette table, l'agrégation `terms` éclate une même entité en dizaines de variantes (Russian Defense Ministry / Defense Ministry / defense ministry / Russian Ministry of Defense...) et les dashboards deviennent illisibles. La clé est la forme normalisée (lowercase, espaces réduits) ; la valeur est la forme canonique affichée.",
+
+  "MIL_ORG": {
+    "defense ministry": "Russian Defense Ministry",
+    "russian defense ministry": "Russian Defense Ministry",
+    "russian ministry of defense": "Russian Defense Ministry",
+    "ministry of defense": "Russian Defense Ministry",
+    "russian defence ministry": "Russian Defense Ministry",
+    "mod": "Russian Defense Ministry",
+
+    "armed forces": "Russian Armed Forces",
+    "russian armed forces": "Russian Armed Forces",
+    "russian army": "Russian Armed Forces",
+    "russian armed force": "Russian Armed Forces",
+    "armed forces of the russian federation": "Russian Armed Forces",
+
+    "ukrainian armed forces": "Ukrainian Armed Forces",
+    "armed forces of ukraine": "Ukrainian Armed Forces",
+    "ukrainian army": "Ukrainian Armed Forces",
+    "ukraine's armed forces": "Ukrainian Armed Forces",
+    "ukrainian military": "Ukrainian Armed Forces",
+
+    "aerospace forces": "Russian Aerospace Forces",
+    "russian aerospace forces": "Russian Aerospace Forces",
+    "aerospace force": "Russian Aerospace Forces",
+    "russian aerospace force": "Russian Aerospace Forces",
+
+    "general staff": "Russian General Staff",
+    "russian general staff": "Russian General Staff",
+
+    "national defense management center": "National Defense Management Center",
+    "national defense control center": "National Defense Management Center",
+
+    "csto": "CSTO",
+    "collective security treaty organization": "CSTO",
+
+    "fsb": "FSB",
+    "federal security service": "FSB",
+
+    "sbu": "SBU",
+    "security service of ukraine": "SBU",
+
+    "ktrv": "Tactical Missiles Corporation",
+    "tactical missiles corporation": "Tactical Missiles Corporation",
+    "tactical missile corporation": "Tactical Missiles Corporation",
+    "tactical missiles group": "Tactical Missiles Corporation",
+    "russian tactical missiles corporation": "Tactical Missiles Corporation",
+
+    "rostec": "Rostec",
+    "rostec corporation": "Rostec",
+
+    "almaz-antey": "Almaz-Antey",
+    "almaz-antey group": "Almaz-Antey",
+
+    "fsctc": "Federal Service for Military-Technical Cooperation",
+    "federal service for military-technical cooperation": "Federal Service for Military-Technical Cooperation",
+    "federal service for military and technical cooperation": "Federal Service for Military-Technical Cooperation",
+    "russian federal service for military-technical cooperation": "Federal Service for Military-Technical Cooperation",
+
+    "wagner": "Wagner PMC",
+    "wagner pmc": "Wagner PMC",
+    "pmc wagner": "Wagner PMC",
+    "wagner private military company": "Wagner PMC",
+
+    "bsf": "Black Sea Fleet",
+    "black sea fleet": "Black Sea Fleet",
+
+    "national guard": "National Guard",
+    "rosgvardia": "National Guard",
+
+    "irgc": "IRGC",
+    "islamic revolutionary guard corps": "IRGC",
+
+    "pla navy": "PLA Navy",
+    "chinese people's liberation army": "PLA",
+
+    "jscc": "Joint Control and Coordination Center",
+    "joint control and coordination center": "Joint Control and Coordination Center",
+    "joint center for control and coordination": "Joint Control and Coordination Center"
+  },
+
+  "MIL_UNIT": {
+    "battlegroup center": "Battlegroup Center",
+    "center battlegroup": "Battlegroup Center",
+    "group of forces center": "Battlegroup Center",
+    "central battlegroup": "Battlegroup Center",
+    "battlegroup west": "Battlegroup West",
+    "west battlegroup": "Battlegroup West",
+    "western battlegroup": "Battlegroup West",
+    "battlegroup east": "Battlegroup East",
+    "east battlegroup": "Battlegroup East",
+    "eastern battlegroup": "Battlegroup East",
+    "eastern group of forces": "Battlegroup East",
+    "battlegroup south": "Battlegroup South",
+    "south battlegroup": "Battlegroup South",
+    "southern battlegroup": "Battlegroup South",
+    "southern group of forces": "Battlegroup South",
+    "battlegroup sever": "Battlegroup North",
+    "battlegroup north": "Battlegroup North",
+    "north battlegroup": "Battlegroup North",
+    "northern battlegroup": "Battlegroup North",
+    "battlegroup dnepr": "Battlegroup Dnepr",
+    "dnepr battlegroup": "Battlegroup Dnepr",
+    "azov brigade": "Azov",
+    "azov nationalist battalion": "Azov",
+    "akhmat": "Akhmat"
+  },
+
+  "WEAPON": {
+    "himars": "HIMARS",
+    "kalibr-pl": "Kalibr",
+    "kalibr": "Kalibr",
+    "iskander-m": "Iskander",
+    "iskander": "Iskander",
+    "leopard 2": "Leopard 2",
+    "leopard": "Leopard 2",
+    "gvozdika": "2S1 Gvozdika",
+    "2s1 gvozdika": "2S1 Gvozdika",
+    "msta-b": "Msta-B",
+    "msta-s": "Msta-S",
+    "su-35s": "Su-35",
+    "su-35se": "Su-35",
+    "su-35": "Su-35",
+    "tu-95ms": "Tu-95",
+    "upyr": "Upyr (Vampire)",
+    "vampire": "Upyr (Vampire)",
+    "serp-vs6": "Serp-VS6",
+    "serp": "Serp-VS6",
+    "kh-31pd": "Kh-31",
+    "kh-31pk": "Kh-31",
+    "kh-31": "Kh-31",
+    "krypton as-17": "Kh-31"
+  }
+}

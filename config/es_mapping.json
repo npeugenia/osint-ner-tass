@@ -1,0 +1,58 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "analyzer": {
+        "tass_en": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "english_stop", "english_stemmer"]
+        }
+      },
+      "filter": {
+        "english_stop": { "type": "stop", "stopwords": "_english_" },
+        "english_stemmer": { "type": "stemmer", "language": "english" }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id":    { "type": "long" },
+      "date":  { "type": "date" },
+      "year":  { "type": "short" },
+      "month": { "type": "keyword" },
+      "url":   { "type": "keyword", "index": false },
+      "title": {
+        "type": "text",
+        "analyzer": "tass_en",
+        "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } }
+      },
+      "lead": { "type": "text", "analyzer": "tass_en" },
+      "text": { "type": "text", "analyzer": "tass_en" },
+      "tags": { "type": "keyword" },
+      "entity_count": { "type": "integer" },
+      "entities": {
+        "properties": {
+          "weapon":   { "type": "keyword" },
+          "mil_unit": { "type": "keyword" },
+          "mil_org":  { "type": "keyword" }
+        }
+      },
+      "entities_all": { "type": "keyword" },
+      "entities_nested": {
+        "type": "nested",
+        "properties": {
+          "label":     { "type": "keyword" },
+          "canonical": { "type": "keyword" },
+          "text":      { "type": "keyword" },
+          "start":     { "type": "integer" },
+          "end":       { "type": "integer" }
+        }
+      },
+      "source": { "type": "keyword" },
+      "source_bias": { "type": "keyword" }
+    }
+  }
+}
